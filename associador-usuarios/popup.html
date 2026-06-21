@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Associador</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+
+<div class="app">
+    <header class="topo">
+        <div>
+            <h1>Associador</h1>
+            <p>Usuários Banco · v3.2</p>
+        </div>
+        <span id="pillStatus" class="pill">Aguardando</span>
+    </header>
+
+    <section class="card">
+        <label class="fileBox" for="excelFile">
+            <span>Selecionar planilha</span>
+            <small>.xlsx, .xls ou .csv</small>
+        </label>
+
+        <input type="file" id="excelFile" accept=".xlsx,.xls,.csv">
+
+        <button id="btnLer" class="btn primary">Ler Planilha</button>
+
+        <div class="grid3">
+            <div class="metric">
+                <small>Linhas válidas</small>
+                <strong id="totalLinhas">0</strong>
+            </div>
+            <div class="metric">
+                <small>Códigos</small>
+                <strong id="totalCodigos">0</strong>
+            </div>
+            <div class="metric">
+                <small>Duplicados</small>
+                <strong id="totalDuplicados">0</strong>
+            </div>
+        </div>
+    </section>
+
+    <section class="card">
+        <div class="sectionTitle">
+            <strong>Execução segura</strong>
+            <small>Valida antes, executa de verdade</small>
+        </div>
+
+        <label for="codigoUnico">Rodar apenas um código, opcional</label>
+        <input type="text" id="codigoUnico" placeholder="Ex: 1194">
+
+        <button id="btnValidar" class="btn ghost">Validar planilha antes de iniciar</button>
+
+        <p class="hint">O botão <strong>Iniciar</strong> agora sempre executa de verdade e clica no botão +. Use <strong>Validar planilha</strong> para checar dados antes de rodar.</p>
+        <p class="hint">Nova coluna opcional: <strong>Status</strong> com valores ATIVO ou INATIVO. Se ficar vazia, o robô tenta ativo e depois inativo.</p>
+
+        <div id="validacaoBox" class="validacaoBox">
+            Aguardando validação...
+        </div>
+    </section>
+
+    <section class="card">
+        <div class="sectionTitle">
+            <strong>Velocidade por etapa</strong>
+            <small>Segundos</small>
+        </div>
+
+        <div class="grid2">
+            <label>Busca código
+                <input type="number" id="delayBusca" value="1" min="0" max="60">
+            </label>
+            <label>Abrir edição
+                <input type="number" id="delayEdicao" value="1" min="0" max="60">
+            </label>
+            <label>Aba Usuários Banco
+                <input type="number" id="delayAba" value="1" min="0" max="60">
+            </label>
+            <label>Autocomplete
+                <input type="number" id="delayAutocomplete" value="1" min="0" max="60">
+            </label>
+        </div>
+
+        <label>Confirmação após adicionar
+            <input type="number" id="delayConfirmacao" value="8" min="1" max="60">
+        </label>
+
+        <label for="delay">Intervalo geral entre ações</label>
+        <div class="delayBox">
+            <input type="number" id="delay" value="1" min="1" max="60">
+            <span>segundos</span>
+        </div>
+    </section>
+
+    <section class="card">
+        <div class="sectionTitle">
+            <strong>Aliases de bancos</strong>
+            <small>Um por linha</small>
+        </div>
+
+        <p class="hint">Formato: nome na planilha = nome no sistema</p>
+        <textarea id="aliasesBanco" rows="8" spellcheck="false"></textarea>
+
+        <button id="btnSalvarAliases" class="btn ghost">Salvar aliases</button>
+    </section>
+
+    <section class="card">
+        <div class="actions">
+            <button id="btnIniciar" class="btn success">Iniciar</button>
+            <button id="btnPausar" class="btn warning">Pausar</button>
+            <button id="btnContinuar" class="btn info">Continuar</button>
+            <button id="btnResetar" class="btn danger">Resetar</button>
+        </div>
+
+        <button id="btnExportar" class="btn ghost">Exportar Log Excel</button>
+        <button id="btnExportarTecnico" class="btn ghost">Exportar Log Técnico</button>
+        <button id="btnExportarErros" class="btn ghost">Exportar Erros/Reprocessar</button>
+    </section>
+
+    <section class="card">
+        <div class="linhaStatus">
+            <span id="status">Aguardando planilha...</span>
+            <span id="progresso">0 / 0</span>
+        </div>
+
+        <progress id="barra" value="0" max="100"></progress>
+
+        <div class="grid3">
+            <div class="mini ok">
+                <small>Sucesso</small>
+                <strong id="qtdSucesso">0</strong>
+            </div>
+            <div class="mini skip">
+                <small>Já existe</small>
+                <strong id="qtdExiste">0</strong>
+            </div>
+            <div class="mini erro">
+                <small>Erros</small>
+                <strong id="qtdErro">0</strong>
+            </div>
+        </div>
+    </section>
+
+    <section class="card">
+        <div class="sectionTitle">
+            <strong>Prévia</strong>
+            <small>Primeiros códigos</small>
+        </div>
+        <textarea id="preview" rows="12" readonly></textarea>
+    </section>
+
+    <section class="card">
+        <div class="sectionTitle">
+            <strong>Log</strong>
+            <small>Últimos eventos</small>
+        </div>
+        <div id="logBox" class="logBox"></div>
+    </section>
+</div>
+
+<script src="libs/xlsx.full.min.js"></script>
+<script src="popup.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Associador de Usuários",
+  "version": "2.0",
+  "description": "Associa usuários aos bancos por código usando planilha Excel/CSV.",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting",
+    "tabs"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  }
+}
